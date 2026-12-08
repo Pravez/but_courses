@@ -1,6 +1,6 @@
 data "terraform_remote_state" "global" {
   backend = "s3"
-  workspace = "2025"
+  workspace = "2026"
   config = {
     bucket     = var.remote_state.bucket
     key        = var.remote_state.key

@@ -13,7 +13,7 @@ resource "random_password" "password" {
 }
 
 resource "scaleway_rdb_instance" "instance" {
-  project_id = scaleway_account_project.project_2025.id
+  project_id = scaleway_account_project.project.id
 
   node_type          = "DB-DEV-S"
   engine             = "PostgreSQL-17"
@@ -31,7 +31,7 @@ resource "scaleway_rdb_database" "db" {
 }
 
 resource "scaleway_secret" "database_secret" {
-  project_id = scaleway_account_project.project_2025.id
+  project_id = scaleway_account_project.project.id
 
   name = "${local.resources_prefix}-db-admin-password"
 }

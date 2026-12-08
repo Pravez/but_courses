@@ -1,8 +1,8 @@
 #import "../utils.typ"
 
-= Utilisation de votre MCP par un LLM
+== Utilisation de votre MCP par un LLM
 
-== Consultation de la base de données
+=== Consultation de la base de données
 
 Votre MCP est maintenant disponible en libre accès sur le web, vous pouvez le brancher à n'importe quel outil IA qui supporte le protocole MCP. Vous pouvez l'utiliser avec :
 - Vos IDEs IA (Cursor, Claude Code, Google Antigravity / Gemini CLI, Warp, Jetbrains/VSCode avec extensions etc.)
@@ -19,7 +19,7 @@ Vous pouvez donc faire tout ce que vous voulez sur votre base de données, direc
   caption: [Configuration du connector MCP sur Mistral LeChat]
 )
 
-== Une question de sécurité
+=== Une question de sécurité
 
 Maintenant que tout est configuré, c'est le moment de s'amuser avec le LLM.
 

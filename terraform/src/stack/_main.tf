@@ -9,7 +9,7 @@ terraform {
     region                      = "fr-par"
     endpoint                    = "https://s3.fr-par.scw.cloud"
     skip_credentials_validation = true
-    force_path_style            = true
+    use_path_style            = true
     skip_region_validation      = true
     skip_requesting_account_id  = true
   }
@@ -23,12 +23,12 @@ provider "scaleway" {
   organization_id = var.scaleway.organization_id
 }
 
-resource "scaleway_account_project" "project_2025" {
+resource "scaleway_account_project" "project" {
   name = terraform.workspace
 }
 
 data "scaleway_account_project" "global" {
-  project_id = "fd75f101-5f73-4d50-a582-8e24b6852972"
+  project_id = "b1b492b4-ec94-41a8-aabf-2a89f660ca1c"
 }
 
 locals {

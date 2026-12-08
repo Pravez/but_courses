@@ -1,6 +1,6 @@
 #import "../utils.typ"
 
-== Self-Service BI
+=== Self-Service BI
 
 Maintenant que vous avez résolu le problème de sécurité, c'est le moment de profiter de votre MCP pour obtenir quelques statistiques sur votre base de données. Cela s'appelle du Self-Service BI (Business Intelligence) : vous pouvez obtenir des informations sur votre base de données, sans avoir besoin de vous soucier de la façon dont elle est stockée ou organisée. 
 

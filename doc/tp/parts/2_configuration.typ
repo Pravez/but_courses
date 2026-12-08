@@ -1,8 +1,12 @@
 #import "../utils.typ"
 
-= Configuration de votre environnement
+= Travaux pratiques
 
-== Outils
+#utils.encart(title: "Usage des LLMs", type: "warning")[Ce TP a pour objectif de vous faire travailler tout un ensemble d'outils et de méthodes. Utiliser un LLM pour faire le travail à votre place est sans aucun doute une mauvaise idée : les documentations Terraform bougent beaucoup, ne sont pas très standard, et favorisent l'hallucination de ces outils. Épargnez-vous du temps de débug : lisez la documentation Terraform.]
+
+== Configuration de votre environnement
+
+=== Outils
 
 Pour ce TP, vous aurez besoin de :
 - Un poste informatique fonctionnel (sans blague)
@@ -13,7 +17,7 @@ Pour ce TP, vous aurez besoin de :
 
 Il n'y a pas de prérequis spécifique pour les méthodes d'installation ni pour les outils, vous avez la liberté totale sur la manière de gérer votre environnement. Utilisez le ou les outils que vous souhaitez pour réaliser les tâches techniques qui vont suivre (excepté un LLM bien entendu). L'élément central reste Terraform sans quoi vous ne pourrez pas faire ce TP.
 
-== Initialisation du projet Terraform
+=== Initialisation du projet Terraform
 
 Une fois l'ensemble installé, il est temps d'initialiser votre projet Terraform. Téléchargez les sources du TP, puis rendez-vous dans le dossier `terraform/src/stack`.
 
@@ -23,8 +27,8 @@ Une fois l'ensemble installé, il est temps d'initialiser votre projet Terraform
 
 Sur votre adresse mail étudiante, vous devriez avoir reçu un email de la part de Scaleway (`no-reply@scaleway.net`) avec vos informations d'identification. Authentifiez-vous sur la plateforme et conservez bien votre mot de passe.
 
-Vous avez désormais accès à toute la plateforme Scaleway. Vous faites partie de l'organisation `Cloud Academy`, et avez deux projets en visibilité : 
-- General : projet global qui va notamment contenir des ressources partagées entre toutes les années et vos utilisateurs IAM (_Identity & Access Management_)
+Vous avez désormais accès à toute la plateforme Scaleway. Vous faites partie de l'organisation `BUT Informatique Bordeaux`, et avez deux projets en visibilité :
+- Global : projet global qui va notamment contenir des ressources partagées entre toutes les années et vos utilisateurs IAM (_Identity & Access Management_)
 - #utils.current_year : projet qui va contenir vos ressources spécifiques à votre année (base de données, namespace Docker, ...)
 Vous avez les droits de lecture sur l'ensemble des ressources du projet #utils.current_year, et les droits d'écriture sur les ressources `Serverless Containers`, `ServerlessFunctions`, `Object Storage`, `Relational Databases`, `Secret Manager` et `Container Registry`. Sentez-vous libre de vous balader dans les différentes sections de la plateforme pour vous familiariser avec les différents services. Du fait de vos droits, vous pouvez créer à la main des services, tester les interfaces de création, etc. Ayez simplement à l'idée de ne pas casser les ressources des autres (vous partagez tous le même espace de travail), et de tout faire via le Terraform pour répondre aux questions de ce TP.
 

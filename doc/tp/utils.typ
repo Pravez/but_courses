@@ -56,4 +56,4 @@
   #body
 ]
 
-#let current_year = str(2025)
+#let current_year = str(2026)

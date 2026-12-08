@@ -1,10 +1,10 @@
 #import "../utils.typ"
 
-= Déploiement de votre MCP
+== Déploiement de votre MCP
 
 Votre MCP est un code Rust qui utilise la bibliothèque officielle Rust #link("https://github.com/modelcontextprotocol/rust-sdk")[`rmcp`] pour communiquer avec un LLM. Un MCP peut faire beaucoup de choses grâce à ses `tools`. Dans le cadre de ce TP, votre MCP expose surtout des `tools` pour récupérer un schéma de base de données, et exécuter des requêtes SQL dans celle-ci.
 
-== Déploiement de votre image Docker
+=== Déploiement de votre image Docker
 
 L'application MCP est déjà dockerisée, il ne vous reste qu'à la déployer dans votre registry Scaleway. Première étape, déployer votre image dans votre registry Scaleway. Rendez-vous en ligne sur la console Scaleway pour trouver votre `Container Registry` (qui devrait démarrer par _funcscw..._). Sur celui-ci, vous trouverez suffisamment d'informations pour vous authentifier et déployer votre image. Une fois ces informations trouvées, rendez-vous donc dans le dossier `project`, qui contient le code source de votre MCP et son `Dockerfile`.
 
@@ -19,7 +19,7 @@ Rust est un langage compilé, entre autres intéressant pour ses performances et
 
 Votre image est maintenant déployée dans votre registry Scaleway. Vous pouvez désormais la récupérer et l'utiliser dans vos conteneurs Scaleway !
 
-== Déploiement de votre conteneur Scaleway
+=== Déploiement de votre conteneur Scaleway
 
 Il est temps maintenant de déployer votre conteneur via Terraform. En allant regarder la #link("https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/container")[documentation Terraform des Serverless Containers], vous pourrez constater toute la configuration nécessaire pour déployer un conteneur.
 

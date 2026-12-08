@@ -4,7 +4,7 @@
 #let tp_titre = "TP Cloud" // Grand titre du TP
 #let auteur = "BRETON Paul" // Votre nom et prénom
 #let classe = "BUT Informatique" // Classe / groupe
-#let annee = "2025–2026" // Année scolaire
+#let annee = "2026–2027" // Année scolaire
 #let etab = "IUT de Bordeaux" // Établissement
 
 #set document(title: tp_titre, author: auteur)
@@ -55,6 +55,7 @@
 
 #v(20pt)
 #include "parts/1_introduction.typ"
+#include "parts/1.5_architecture.typ"
 #include "parts/2_configuration.typ"
 #include "parts/3_deployment.typ"
 #include "parts/4_database.typ"

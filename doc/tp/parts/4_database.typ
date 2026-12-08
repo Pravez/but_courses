@@ -1,10 +1,10 @@
  #import "../utils.typ"
 
-= Provisionnement de votre base de données
+== Provisionnement de votre base de données
 
 Votre MCP est maintenant déployé, mais ne démarre pas correctement. En effet, il n'a pas accès à votre base de données. La base de données est déjà provisionnée via le Terraform partagé, il vous faut donc créer un accès pour votre utilisateur MCP.
 
-== Création d'un utilisateur en base
+=== Création d'un utilisateur en base
 
 Vous allez avoir besoin d'un fichier `terraform/src/stack/database.tf` regroupant ces opérations sur la base.
 
@@ -33,7 +33,7 @@ Un `terraform apply`, et vos outputs s'affichent désormais en sortie.
 
 #utils.consigne[Ajoutez une ressource de type #link("https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/rdb_privilege")[`rdb_privilege`] pour accorder les droits nécessaires à votre utilisateur pour accéder à la base de données, puis retentez de vous y connecter. N'hésitez pas à créer un `data` dédié à la base de données (#link("https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/data-sources/rdb_database")[`rdb_database`] dérivé de votre `remote_state`) pour exploiter plus d'informations que simplement le nom de celle-ci.]
 
-== Forger votre _connection_string_
+=== Forger votre _connection_string_
 
 Votre MCP prend en variable d'environnement une _connection_string_ pour se connecter à la base de données. Celle-ci doit être formatée comme suit :
 
@@ -52,18 +52,13 @@ Tout comme pour la base de données, pour connaître l'URL de votre MCP, il vous
 https://<domain_name>/sse
 ```
 
-Vous pouvez ensuite ouvrir votre MCP Inspector et y entrer l'URL de votre MCP. Vous devriez voir les `tools` qu'il expose, et pouvoir les utiliser.
-
-#figure(
-  image("../images/mcp_inspector.png", width: 110%),
-  caption: [MCP Inspector avec l'URL de votre MCP]
-)
+Vous pouvez ensuite ouvrir votre MCP Inspector et y entrer l'URL de votre MCP (via le menu "Add Servers" en haut à droite, "Add manually", et transport de type SSE). Activez la connexion et vous pourrez accéder à l'écran "Tools" via le sélecteur en haut de l'interface.
 
 Par exemple, vous pouvez utiliser le `tool` `execute_query` pour exécuter une requête SQL dans votre base de données en direct.
 
 #figure(
   image("../images/database_exec_query.png", width: 100%),
-  caption: [Exécution d'une requête SQL dans votre base de données]
+  caption: [Exécution d'une requête SQL dans votre base de données (interface légèrement différente)]
 )
 
 #pagebreak()
