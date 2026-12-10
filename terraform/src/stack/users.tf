@@ -1,9 +1,10 @@
-# module "students" {
+# module "students_test" {
 #   source            = "../modules/students"
 #   file              = "${path.module}/students/test.csv"
-#   project_id        = scaleway_account_project.project_2025.id
+#   project_id        = scaleway_account_project.project.id
 #   global_project_id = data.scaleway_account_project.global.id
 #   year              = terraform.workspace
+#   group_id          = scaleway_iam_group.students_2026.id
 # }
 
 resource "scaleway_iam_group" "students_2026" {
@@ -18,7 +19,7 @@ resource "scaleway_iam_policy" "students_2026" {
   name = "students_2026"
   rule {
     project_ids          = [scaleway_account_project.project.id]
-    permission_set_names = ["AllProductsReadOnly", "ContainersFullAccess", "FunctionsFullAccess", "ObjectStorageFullAccess", "ObjectStorageBucketPolicyFullAccess", "SecretManagerSecretAccess", "SecretManagerSecretCreate", "SecretManagerSecretWrite", "SecretManagerSecretDelete", "RelationalDatabasesFullAccess", "ContainerRegistryFullAccess"]
+    permission_set_names = ["AllProductsFullAccess"]
   }
 
   rule {
@@ -31,8 +32,8 @@ resource "scaleway_iam_policy" "students_2026" {
 
 # module "students_s5a" {
 #   source            = "../modules/students"
-#   file              = "${path.module}/students/2025_s5a.csv"
-#   project_id        = scaleway_account_project.project_2025.id
+#   file              = "${path.module}/students/2026_s5a.csv"
+#   project_id        = scaleway_account_project.project.id
 #   global_project_id = data.scaleway_account_project.global.id
 #   year              = terraform.workspace
 #   group_id          = scaleway_iam_group.students_2026.id
@@ -47,11 +48,11 @@ resource "scaleway_iam_policy" "students_2026" {
 #   group_id          = scaleway_iam_group.students_2026.id
 # }
 #
-# module "students_s5b" {
-#   source            = "../modules/students"
-#   file              = "${path.module}/students/2025_s5b.csv"
-#   project_id        = scaleway_account_project.project_2025.id
-#   global_project_id = data.scaleway_account_project.global.id
-#   year              = terraform.workspace
-#   group_id          = scaleway_iam_group.students_2026.id
-# }
+module "students_s5b" {
+  source            = "../modules/students"
+  file              = "${path.module}/students/2026_s5b.csv"
+  project_id        = scaleway_account_project.project.id
+  global_project_id = data.scaleway_account_project.global.id
+  year              = terraform.workspace
+  group_id          = scaleway_iam_group.students_2026.id
+}

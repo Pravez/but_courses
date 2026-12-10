@@ -9,3 +9,7 @@ output "rdb_instance" {
 output "container_namespace_id" {
   value = scaleway_container_namespace.namespace.id
 }
+
+output "container_registry_id" {
+  value = scaleway_registry_namespace.namespace.id
+}

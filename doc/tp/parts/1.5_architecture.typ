@@ -15,11 +15,22 @@ Cownergy est une entreprise Française d'élevage de bovins. Elle couvre 40% des
 
 Il y a 3 ans, elle a notamment fait développer une application mobile permettant aux éleveurs de gérer leur cheptel, suivre les bovins, leurs maladies, leur périodes de reproduction, ... . Cette application ne se base que sur une donnée manuellement renseignée par les éleveurs. L'application a suscité initialement beaucoup d'enthousiasme, mais n'a pas réussi à percer. Entrer des données, passer du temps à tout gérer manuellement est coûteux pour les utilisateurs, et peu adoptent la discipline de tout inventorier.
 
+#figure(
+  image("../images/cownergy.png", width: 40%),
+  caption: [Illustration de l'application mobile de Cownergy]
+)
+
+
 Cownergy souhaite donc continuer sa modernisation grâce à l'IA et notamment l'IA Générative. Pour ce faire, elle a développé avec des acteurs indépendants des micropuces positionnées sur les colliers des bovins. Ces micropuces captent en continu des métriques sur les bovins (nombre de pas, temps passé assis ou couché, fréquence cardiaque moyenne par minute, chaleur corporelle moyenne par minute), dans l'objectif de collecter automatiquement un maximum de données. D'ailleurs, l'entreprise a développé un modèle de Machine Learning prédisant les périodes de chaleurs grâce à ces données.
 
 Cownergy a déjà mis en place l'infrastructure de collecte de la donnée des micropuces. La donnée est stockée en brut dans d'énormes fichiers CSV, actualisés chaque jour. Pour la récupérer, il suffit d'appeler le endpoint spécifique :  `https://data.cownergy.fr/raw?start_time=[datetime]&end_time=[datetime]` (Par exemple, `GET https://data.cownergy.fr/raw?start_time=2026-12-01T00:00:00&end_time=2026-12-03T00:00:00` vous donne tous les enregistrements entre le 1er et le 3 décembre 2026 à minuit). Pour l'instant, seuls 3 cheptels sont concernés, totalisant 1500 têtes (500 par cheptel). La granularité des captations est à la minute : chaque jour, 2 160 000 enregistrements de métriques sont ajoutés.
 
 Cownergy compte réutiliser l'application existante, pour l'étendre. Elle a déjà une équipe de développeurs en interne, prêts et à votre disposition pour vous aider à l'améliorer.
+
+#figure(
+  image("../images/cownergy_2.png", width: 80%),
+  caption: [Détails d'une vache laitière]
+)
 
 === Expression du besoin
 
@@ -31,7 +42,7 @@ En plus de cela, comme Cownergy veut vraiment être à la pointe de la technolog
 
 === Critères de choix
 
-Cownergy demande avant tout une solution qui marche. Elle vous laisse une totale liberté sur son implémentation, mais souhaite simplement obtenir des réponses rapides et raviver l'intérêt de ses utilisateurs. Évidemment, elle sera sensible aux estimations de coûts d'infrastructure, qui influeront directement ses décisions.
+Cownergy demande avant tout une solution qui marche. Elle vous laisse une totale liberté sur son implémentation, mais souhaite simplement obtenir des réponses rapides et raviver l'intérêt de ses utilisateurs. Évidemment, elle sera sensible aux estimations de coûts d'infrastructure, qui influenceront directement ses décisions.
 
 == Guide
 

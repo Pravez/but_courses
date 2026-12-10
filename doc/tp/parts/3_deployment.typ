@@ -6,7 +6,7 @@ Votre MCP est un code Rust qui utilise la bibliothèque officielle Rust #link("h
 
 === Déploiement de votre image Docker
 
-L'application MCP est déjà dockerisée, il ne vous reste qu'à la déployer dans votre registry Scaleway. Première étape, déployer votre image dans votre registry Scaleway. Rendez-vous en ligne sur la console Scaleway pour trouver votre `Container Registry` (qui devrait démarrer par _funcscw..._). Sur celui-ci, vous trouverez suffisamment d'informations pour vous authentifier et déployer votre image. Une fois ces informations trouvées, rendez-vous donc dans le dossier `project`, qui contient le code source de votre MCP et son `Dockerfile`.
+L'application MCP est déjà dockerisée, il ne vous reste qu'à la déployer dans votre registry Scaleway. Première étape, déployer votre image dans votre registry Scaleway. Rendez-vous en ligne sur la console Scaleway pour trouver votre `Container Registry` (habilement nommé _but-info-tp-2026-students-registry_). Sur celui-ci, vous trouverez suffisamment d'informations pour vous authentifier et déployer votre image. Une fois ces informations trouvées, rendez-vous donc dans le dossier `project`, qui contient le code source de votre MCP et son `Dockerfile`.
 
 Attention à votre installation Docker ! Si la commande `docker ps` vous retourne une erreur, il est probable que votre utilisateur ne soit pas dans le groupe `docker`. Soit vous utilisez `sudo docker` pour toutes vos commandes Docker, soit vous #link("https://docs.docker.com/engine/install/linux-postinstall")[devez ajouter votre utilisateur au groupe] `docker`.
 
@@ -45,6 +45,10 @@ output "rdb_instance" {
 
 output "container_namespace_id" {
   value = scaleway_container_namespace.namespace.id
+}
+
+output "container_registry_id" {
+  value = scaleway_registry_namespace.namespace.id
 }
 ```
 Pour accéder à l'une de ces valeurs, il vous suffit d'utiliser la syntaxe Terraform`
